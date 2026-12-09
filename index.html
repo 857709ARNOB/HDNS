@@ -1,21 +1,48 @@
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>HDNS</title>
-    <style>
-      html,body{height:100%;margin:0}
-      .wrap{height:100vh}
-      iframe{border:0;width:100%;height:100%}
-    </style>
-  </head>
-  <body>
-    <div class="wrap">
-      <iframe
-        src="https://script.google.com/macros/s/AKfycbxZxIz7DobXrjh9ks5UdIin5by33Fb2V9xIMmUIYYVDZhTh6ZJPqZ2AewKMy0LwrlSl_w/exec"
-        scrolling="no">
-      </iframe>
-    </div>
-  </body>
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <!-- এই লাইনটাই সবচেয়ে জরুরি: মোবাইল/ট্যাবে সঠিক মাপে দেখানোর জন্য -->
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0c6b3e">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <title>HDNS</title>
+  <style>
+    html,body{margin:0;padding:0;height:100%;width:100%;overflow:hidden;background:#0c6b3e;font-family:Arial,sans-serif}
+    #app{position:fixed;top:0;left:0;width:100%;height:100%;border:0;display:block}
+    #loader{position:fixed;top:0;left:0;right:0;bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+      background:linear-gradient(135deg,#0c6b3e,#062a1d 60%,#0b1220);color:#fff;z-index:2;transition:opacity .4s}
+    .spin{width:52px;height:52px;border-radius:50%;border:5px solid rgba(255,255,255,.25);border-top-color:#fff;animation:sp .8s linear infinite}
+    @keyframes sp{to{transform:rotate(360deg)}}
+    #loader p{margin-top:14px;font-weight:bold;letter-spacing:.5px}
+    #slow{display:none;margin-top:10px;font-size:13px;opacity:.85}
+    #slow a{color:#fde68a}
+  </style>
+</head>
+<body>
+  <div id="loader">
+    <div class="spin"></div>
+    <p>লোড হচ্ছে...</p>
+    <div id="slow">বেশি সময় লাগছে? <a id="direct" href="#" target="_top">সরাসরি খুলুন</a></div>
+  </div>
+
+  <iframe id="app" allow="clipboard-read; clipboard-write; fullscreen" allowfullscreen></iframe>
+
+  <script>
+    /* ===== শুধু এই লাইনে আপনার Apps Script Web App লিংক দিন (Deploy → Manage deployments → Web app URL) ===== */
+    var APP_URL = "https://script.google.com/macros/s/AKfycbxZxIz7DobXrjh9ks5UdIin5by33Fb2V9xIMmUIYYVDZhTh6ZJPqZ2AewKMy0LwrlSl_w/exec";   // উদাহরণ: https://script.google.com/macros/s/XXXXXXXX/exec
+
+    var f = document.getElementById('app'), L = document.getElementById('loader');
+    document.getElementById('direct').href = APP_URL;
+    f.onload = function(){ L.style.opacity = 0; setTimeout(function(){ L.style.display = 'none'; }, 400); };
+    setTimeout(function(){ document.getElementById('slow').style.display = 'block'; }, 8000);
+    f.src = APP_URL;
+
+    /* মোবাইলে ঠিকানার বার লুকালে/দেখালে উচ্চতা ঠিক রাখা */
+    function fit(){ f.style.height = window.innerHeight + 'px'; }
+    window.addEventListener('resize', fit); window.addEventListener('orientationchange', function(){ setTimeout(fit, 300); }); fit();
+  </script>
+</body>
 </html>
